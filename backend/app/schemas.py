@@ -112,6 +112,14 @@ class RecomendacionesLoteOut(BaseModel):
     omitidas: list[OmisionOut] = Field(default_factory=list)
 
 
+class FaqOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    pregunta: str
+    respuesta: str
+    orden: int
+
+
 class TallajeIn(BaseModel):
     altura_cm: float = Field(ge=140, le=220)
     peso_kg: float = Field(ge=35, le=200)

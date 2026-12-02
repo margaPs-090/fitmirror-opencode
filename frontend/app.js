@@ -375,6 +375,33 @@ $("#tabla-historial").addEventListener("click", async (evento) => {
   }
 });
 
+/* ------------------------------ FAQ ------------------------------ */
+async function cargarFaq() {
+  const lista = $("#faq-lista");
+  if (!lista) return;
+  try {
+    const preguntas = await api("/faq");
+    if (!preguntas.length) {
+      lista.innerHTML = "";
+      fijarMensaje("#mensaje-faq", "Todavía no hay preguntas disponibles.");
+      return;
+    }
+    lista.innerHTML = preguntas
+      .map(
+        (item) => `<li>
+          <details class="faq-item">
+            <summary>${esc(item.pregunta)}</summary>
+            <p>${esc(item.respuesta)}</p>
+          </details>
+        </li>`
+      )
+      .join("");
+    fijarMensaje("#mensaje-faq", "");
+  } catch (err) {
+    fijarMensaje("#mensaje-faq", "No se pudieron cargar las preguntas: " + err.message, "error");
+  }
+}
+
 /* ------------------------------ Tiendas ------------------------------ */
 const formTienda = $("#form-tienda");
 
@@ -502,6 +529,7 @@ async function iniciar() {
   iniciarNavegacion();
   actualizarChipUsuario();
   actualizarEstadoPerfil();
+  cargarFaq();
   await cargarTiendas();
   await iniciarUsuario();
 }

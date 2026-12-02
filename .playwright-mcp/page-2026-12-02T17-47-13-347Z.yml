@@ -1,0 +1,95 @@
+- generic [active] [ref=e1]:
+  - link "Saltar al contenido" [ref=e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "FitMirror AI, inicio" [ref=e5] [cursor=pointer]:
+        - /url: "#inicio"
+        - img "FitMirror AI · Tu talla, en tu mejor versión" [ref=e6]
+      - navigation "Navegación principal" [ref=e7]:
+        - link "Inicio" [ref=e8] [cursor=pointer]:
+          - /url: "#inicio"
+        - link "Mi perfil" [ref=e9] [cursor=pointer]:
+          - /url: "#perfil"
+        - link "Recomendador" [ref=e10] [cursor=pointer]:
+          - /url: "#recomendador"
+        - link "Historial" [ref=e11] [cursor=pointer]:
+          - /url: "#historial"
+        - link "FAQ" [ref=e12] [cursor=pointer]:
+          - /url: "#faq"
+        - link "Tiendas" [ref=e13] [cursor=pointer]:
+          - /url: "#tiendas"
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: Tu talla, en tu mejor versión
+          - heading "Acierta con tu talla en cada tienda." [level=1] [ref=e19]
+          - paragraph [ref=e20]: FitMirror AI compara tus medidas corporales con la tabla de tallas de cada marca y te recomienda la talla y el ajuste que mejor te quedan. Sin probadores y sin dudas antes de comprar.
+          - generic [ref=e21]:
+            - link "Crear mi perfil" [ref=e22] [cursor=pointer]:
+              - /url: "#perfil"
+            - link "Ver recomendador" [ref=e23] [cursor=pointer]:
+              - /url: "#recomendador"
+          - list [ref=e24]:
+            - listitem [ref=e25]:
+              - strong [ref=e26]: 4 medidas
+              - generic [ref=e27]: altura, pecho, cintura y cadera
+            - listitem [ref=e28]:
+              - strong [ref=e29]: 3 ajustes
+              - generic [ref=e30]: ajustado, regular y holgado
+            - listitem [ref=e31]:
+              - strong [ref=e32]: Historial
+              - generic [ref=e33]: guarda cada recomendación
+        - generic "Ejemplo de recomendación" [ref=e34]:
+          - generic [ref=e35]:
+            - generic [ref=e36]: Vista previa
+            - generic "Servicio activo" [ref=e37]
+          - paragraph [ref=e38]: M
+          - paragraph [ref=e39]: Sastrería Lume · ajuste regular
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - generic [ref=e42]: Pecho
+              - generic [ref=e45]: 96 cm
+            - generic [ref=e46]:
+              - generic [ref=e47]: Cintura
+              - generic [ref=e50]: 80 cm
+            - generic [ref=e51]:
+              - generic [ref=e52]: Cadera
+              - generic [ref=e55]: 102 cm
+          - paragraph [ref=e56]: Ejemplo simulado. Tus resultados se calculan con las medidas de tu perfil.
+      - generic [ref=e58]:
+        - heading "Así funciona" [level=2] [ref=e59]
+        - list [ref=e60]:
+          - listitem [ref=e61]:
+            - strong [ref=e62]: Crea tu perfil.
+            - text: Introduce tu altura, pecho, cintura y cadera una sola vez.
+          - listitem [ref=e63]:
+            - strong [ref=e64]: Elige tienda y ajuste.
+            - text: Consulta una marca concreta o todas las tiendas activas.
+          - listitem [ref=e65]:
+            - strong [ref=e66]: Recibe tu talla.
+            - text: Comparamos tus medidas con cada tabla y guardamos el resultado.
+      - generic [ref=e68]:
+        - heading "Qué aporta a una tienda online" [level=2] [ref=e69]
+        - generic [ref=e70]:
+          - article [ref=e71]:
+            - heading "Menos devoluciones" [level=3] [ref=e72]
+            - paragraph [ref=e73]: Cuando la talla acierta, el cliente no devuelve. Cada pedido que se queda es margen recuperado.
+          - article [ref=e74]:
+            - heading "Clientes más seguros" [level=3] [ref=e75]
+            - paragraph [ref=e76]: Quien sabe qué talla pedir compra con confianza y termina el pedido sin abandonar el carrito.
+          - article [ref=e77]:
+            - heading "Integración sencilla" [level=3] [ref=e78]
+            - paragraph [ref=e79]: Una API REST que la tienda conecta a su ficha de producto, sin cambiar su catálogo.
+    - text: + + + + +
+  - contentinfo [ref=e80]:
+    - generic [ref=e81]:
+      - generic [ref=e82]:
+        - strong [ref=e83]: FitMirror AI
+        - paragraph [ref=e84]: Tu talla, en tu mejor versión.
+      - paragraph [ref=e85]:
+        - text: Proyecto de asignatura con cliente ficticio.
+        - link "Documentación de la API" [ref=e86] [cursor=pointer]:
+          - /url: /api/docs
+        - text: .

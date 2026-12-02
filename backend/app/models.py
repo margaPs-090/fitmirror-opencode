@@ -10,6 +10,7 @@ from sqlalchemy import (
     Integer,
     Numeric,
     String,
+    Text,
     UniqueConstraint,
     func,
 )
@@ -135,3 +136,14 @@ class Recomendacion(Base):
     usuario: Mapped[Usuario] = relationship(back_populates="recomendaciones")
     tienda: Mapped[Tienda] = relationship(back_populates="recomendaciones")
     tabla_talla: Mapped[TablaTalla | None] = relationship(back_populates="recomendaciones")
+
+
+class Faq(Base):
+    """Pregunta frecuente mostrada en la web."""
+
+    __tablename__ = "faq"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    pregunta: Mapped[str] = mapped_column(String(200), unique=True)
+    respuesta: Mapped[str] = mapped_column(Text)
+    orden: Mapped[int] = mapped_column(Integer, default=0)

@@ -1,0 +1,54 @@
+- generic [ref=e1]:
+  - link "Saltar al contenido" [ref=e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "FitMirror AI, inicio" [ref=e5] [cursor=pointer]:
+        - /url: "#inicio"
+        - img "FitMirror AI · Tu talla, en tu mejor versión" [ref=e6]
+      - navigation "Navegación principal" [ref=e7]:
+        - link "Inicio" [ref=e8] [cursor=pointer]:
+          - /url: "#inicio"
+        - link "Mi perfil" [ref=e9] [cursor=pointer]:
+          - /url: "#perfil"
+        - link "Recomendador" [ref=e10] [cursor=pointer]:
+          - /url: "#recomendador"
+        - link "Historial" [ref=e11] [cursor=pointer]:
+          - /url: "#historial"
+        - link "FAQ" [active] [ref=e12] [cursor=pointer]:
+          - /url: "#faq"
+        - link "Tiendas" [ref=e13] [cursor=pointer]:
+          - /url: "#tiendas"
+  - main [ref=e14]:
+    - generic [ref=e87]:
+      - generic [ref=e89]:
+        - generic [ref=e90]: Dudas resueltas
+        - heading "Preguntas frecuentes" [level=2] [ref=e91]
+        - paragraph [ref=e92]: Todo lo que necesitas saber sobre el tallaje, tus medidas y cómo funciona la recomendación.
+      - status [ref=e93]
+      - list [ref=e94]:
+        - listitem [ref=e95]:
+          - group [ref=e96]:
+            - generic "¿Cómo elijo mi talla en cada tienda? +" [ref=e97] [cursor=pointer]
+        - listitem [ref=e98]:
+          - group [ref=e99]:
+            - generic "¿Qué diferencia hay entre ajustado, regular y holgado? +" [ref=e100] [cursor=pointer]
+        - listitem [ref=e101]:
+          - group [ref=e102]:
+            - generic "¿Qué pasa si estoy entre dos tallas? +" [ref=e103] [cursor=pointer]
+        - listitem [ref=e104]:
+          - group [ref=e105]:
+            - generic "¿Qué pasa con mis fotos y mis medidas? +" [ref=e106] [cursor=pointer]
+        - listitem [ref=e107]:
+          - group [ref=e108]:
+            - generic "¿Cómo funciona la recomendación? +" [ref=e109] [cursor=pointer]
+  - contentinfo [ref=e80]:
+    - generic [ref=e81]:
+      - generic [ref=e82]:
+        - strong [ref=e83]: FitMirror AI
+        - paragraph [ref=e84]: Tu talla, en tu mejor versión.
+      - paragraph [ref=e85]:
+        - text: Proyecto de asignatura con cliente ficticio.
+        - link "Documentación de la API" [ref=e86] [cursor=pointer]:
+          - /url: /api/docs
+        - text: .

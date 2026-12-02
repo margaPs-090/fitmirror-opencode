@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session, joinedload
 from . import models, schemas
 from .database import Base, SessionLocal, engine, get_db
 from .recomendador import recomendar_talla
-from .seed import sembrar_tablas_tallas
+from .seed import sembrar_faq, sembrar_tablas_tallas
 
 TALLAS = ["XS", "S", "M", "L", "XL", "XXL"]
 
@@ -23,6 +23,7 @@ async def lifespan(_: FastAPI):
             Base.metadata.create_all(engine)
             with SessionLocal() as db:
                 sembrar_tablas_tallas(db)
+                sembrar_faq(db)
             break
         except OperationalError:
             time.sleep(2)
@@ -353,6 +354,14 @@ def eliminar_recomendacion(
     db.delete(recomendacion)
     db.commit()
     return Response(status_code=204)
+
+
+# ------------------------- Preguntas frecuentes -------------------------
+@app.get("/api/faq", response_model=list[schemas.FaqOut], tags=["FAQ"])
+def listar_faq(db: Session = Depends(get_db)):
+    return db.scalars(
+        select(models.Faq).order_by(models.Faq.orden, models.Faq.id)
+    ).all()
 
 
 # ------------------------- Demo de tallaje (MOCK) -------------------------

@@ -70,6 +70,14 @@ CREATE TABLE IF NOT EXISTS recomendaciones (
 CREATE INDEX IF NOT EXISTS idx_recomendaciones_usuario_fecha
     ON recomendaciones (usuario_id, creado_en DESC);
 
+-- Preguntas frecuentes de la web.
+CREATE TABLE IF NOT EXISTS faq (
+    id        SERIAL PRIMARY KEY,
+    pregunta  VARCHAR(200) NOT NULL UNIQUE,
+    respuesta TEXT         NOT NULL,
+    orden     INTEGER      NOT NULL DEFAULT 0
+);
+
 INSERT INTO tiendas (nombre, sitio_web, sector, plan, contacto_email, activa) VALUES
   ('Urbanthread',   'https://urbanthread.example',   'Moda urbana',    'pro',        'integraciones@urbanthread.example', TRUE),
   ('Sastrería Lume','https://sastrerialume.example', 'Moda formal',    'basico',     'hola@sastrerialume.example',        TRUE),
@@ -108,3 +116,22 @@ FROM (VALUES
 ) AS v(tienda, nombre_talla, orden, pecho_min, pecho_max, cintura_min, cintura_max, cadera_min, cadera_max)
 JOIN tiendas t ON t.nombre = v.tienda
 ON CONFLICT (tienda_id, nombre_talla) DO NOTHING;
+
+-- Preguntas frecuentes de ejemplo: tallaje, privacidad y funcionamiento.
+INSERT INTO faq (pregunta, respuesta, orden) VALUES
+  ('¿Cómo elijo mi talla en cada tienda?',
+   'Crea tu perfil con tu altura, pecho, cintura y cadera. Después elige la tienda y el ajuste en el recomendador: comparamos tus medidas con la tabla de tallas de esa marca y te mostramos la talla que mejor encaja.',
+   1),
+  ('¿Qué diferencia hay entre ajustado, regular y holgado?',
+   'El ajuste cambia cómo interpretamos tus medidas. Ajustado resta 4 cm para favorecer un fit más ceñido; regular usa tus medidas tal cual; holgado suma 4 cm para dejar más holgura. Elige el que más se parezca a cómo te gusta llevar la ropa.',
+   2),
+  ('¿Qué pasa si estoy entre dos tallas?',
+   'El recomendador calcula qué talla queda más cerca de tus medidas en pecho, cintura y cadera, dando más peso al pecho. Si hay empate, prefiere la talla superior; con ajuste ajustado, prefiere la inferior.',
+   3),
+  ('¿Qué pasa con mis fotos y mis medidas?',
+   'En esta demo no se suben fotos ni se procesan imágenes. Solo guardamos tu nombre, tu email y las medidas de tu perfil, además del historial de recomendaciones, en la base de datos del proyecto. No se comparten con terceros.',
+   4),
+  ('¿Cómo funciona la recomendación?',
+   'Comparamos las medidas de tu perfil con los rangos de pecho, cintura y cadera de cada talla de la tienda. La talla con menor distancia ponderada es la recomendada, y la confianza indica lo bien que encaja el resultado. No hay un modelo de IA real detrás en esta demo.',
+   5)
+ON CONFLICT (pregunta) DO NOTHING;

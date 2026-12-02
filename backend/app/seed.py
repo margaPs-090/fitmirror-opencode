@@ -42,6 +42,35 @@ TABLAS_POR_TIENDA: dict[str, list[tuple]] = {
 }
 
 
+FAQ_EJEMPLO: list[tuple[str, str, int]] = [
+    (
+        "¿Cómo elijo mi talla en cada tienda?",
+        "Crea tu perfil con tu altura, pecho, cintura y cadera. Después elige la tienda y el ajuste en el recomendador: comparamos tus medidas con la tabla de tallas de esa marca y te mostramos la talla que mejor encaja.",
+        1,
+    ),
+    (
+        "¿Qué diferencia hay entre ajustado, regular y holgado?",
+        "El ajuste cambia cómo interpretamos tus medidas. Ajustado resta 4 cm para favorecer un fit más ceñido; regular usa tus medidas tal cual; holgado suma 4 cm para dejar más holgura. Elige el que más se parezca a cómo te gusta llevar la ropa.",
+        2,
+    ),
+    (
+        "¿Qué pasa si estoy entre dos tallas?",
+        "El recomendador calcula qué talla queda más cerca de tus medidas en pecho, cintura y cadera, dando más peso al pecho. Si hay empate, prefiere la talla superior; con ajuste ajustado, prefiere la inferior.",
+        3,
+    ),
+    (
+        "¿Qué pasa con mis fotos y mis medidas?",
+        "En esta demo no se suben fotos ni se procesan imágenes. Solo guardamos tu nombre, tu email y las medidas de tu perfil, además del historial de recomendaciones, en la base de datos del proyecto. No se comparten con terceros.",
+        4,
+    ),
+    (
+        "¿Cómo funciona la recomendación?",
+        "Comparamos las medidas de tu perfil con los rangos de pecho, cintura y cadera de cada talla de la tienda. La talla con menor distancia ponderada es la recomendada, y la confianza indica lo bien que encaja el resultado. No hay un modelo de IA real detrás en esta demo.",
+        5,
+    ),
+]
+
+
 def sembrar_tablas_tallas(db: Session) -> int:
     """Inserta las tablas de tallas que falten y devuelve cuántas ha creado."""
     insertadas = 0
@@ -73,6 +102,20 @@ def sembrar_tablas_tallas(db: Session) -> int:
                 )
             )
             insertadas += 1
+    if insertadas:
+        db.commit()
+    return insertadas
+
+
+def sembrar_faq(db: Session) -> int:
+    """Inserta las preguntas frecuentes que falten y devuelve cuántas ha creado."""
+    existentes = set(db.scalars(select(models.Faq.pregunta)).all())
+    insertadas = 0
+    for pregunta, respuesta, orden in FAQ_EJEMPLO:
+        if pregunta in existentes:
+            continue
+        db.add(models.Faq(pregunta=pregunta, respuesta=respuesta, orden=orden))
+        insertadas += 1
     if insertadas:
         db.commit()
     return insertadas
