@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitMirror AI · Tu talla, en tu mejor versión</title>
+  <meta name="description" content="FitMirror AI recomienda tu talla ideal en cada tienda a partir de tus medidas corporales.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <a class="marca" href="#inicio" data-pestana="inicio" aria-label="FitMirror AI, inicio">
+        <img src="logo.png" alt="FitMirror AI · Tu talla, en tu mejor versión" width="258" height="83">
+      </a>
+
+      <nav id="nav-principal" class="nav" aria-label="Navegación principal">
+        <a class="nav__enlace" href="#inicio" data-pestana="inicio">Inicio</a>
+        <a class="nav__enlace" href="#perfil" data-pestana="perfil">Mi perfil</a>
+        <a class="nav__enlace" href="#recomendador" data-pestana="recomendador">Recomendador</a>
+        <a class="nav__enlace" href="#historial" data-pestana="historial">Historial</a>
+        <a class="nav__enlace" href="#tiendas" data-pestana="tiendas">Tiendas</a>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <div class="usuario-chip" id="usuario-chip" hidden>
+          <span id="usuario-nombre"></span>
+          <button class="chip-btn" id="btn-cambiar-usuario" type="button">Cambiar</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Inicio -->
+    <section class="pestana" data-pestana="inicio" id="inicio">
+      <div class="contenedor hero">
+        <div class="hero__texto">
+          <span class="etiqueta">Tu talla, en tu mejor versión</span>
+          <h1>Acierta con tu talla <span>en cada tienda</span>.</h1>
+          <p class="lead">FitMirror AI compara tus medidas corporales con la tabla de tallas de cada marca y te recomienda la talla y el ajuste que mejor te quedan. Sin probadores y sin dudas antes de comprar.</p>
+          <div class="hero__acciones">
+            <a class="btn btn--primario" href="#perfil" data-pestana="perfil">Crear mi perfil</a>
+            <a class="btn btn--secundario" href="#recomendador" data-pestana="recomendador">Ver recomendador</a>
+          </div>
+          <ul class="hero__datos">
+            <li><strong>4 medidas</strong><span>altura, pecho, cintura y cadera</span></li>
+            <li><strong>3 ajustes</strong><span>ajustado, regular y holgado</span></li>
+            <li><strong>Historial</strong><span>guarda cada recomendación</span></li>
+          </ul>
+        </div>
+
+        <div class="espejo" aria-label="Ejemplo de recomendación">
+          <div class="espejo__cabecera">
+            <span>Vista previa</span>
+            <span class="espejo__punto" title="Servicio activo"></span>
+          </div>
+          <p class="espejo__talla">M</p>
+          <p class="espejo__marca">Sastrería Lume · ajuste regular</p>
+          <div class="espejo__barras">
+            <div class="espejo__fila"><span>Pecho</span><span class="barra"><i style="width:74%"></i></span><b>96 cm</b></div>
+            <div class="espejo__fila"><span>Cintura</span><span class="barra"><i style="width:62%"></i></span><b>80 cm</b></div>
+            <div class="espejo__fila"><span>Cadera</span><span class="barra"><i style="width:86%"></i></span><b>102 cm</b></div>
+          </div>
+          <p class="espejo__nota">Ejemplo simulado. Tus resultados se calculan con las medidas de tu perfil.</p>
+        </div>
+      </div>
+
+      <section class="seccion">
+        <div class="contenedor">
+          <h2>Así funciona</h2>
+          <ol class="pasos">
+            <li><strong>Crea tu perfil.</strong> Introduce tu altura, pecho, cintura y cadera una sola vez.</li>
+            <li><strong>Elige tienda y ajuste.</strong> Consulta una marca concreta o todas las tiendas activas.</li>
+            <li><strong>Recibe tu talla.</strong> Comparamos tus medidas con cada tabla y guardamos el resultado.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="seccion seccion--clara">
+        <div class="contenedor">
+          <h2>Qué aporta a una tienda online</h2>
+          <div class="tarjetas">
+            <article class="tarjeta-valor">
+              <h3>Menos devoluciones</h3>
+              <p>Cuando la talla acierta, el cliente no devuelve. Cada pedido que se queda es margen recuperado.</p>
+            </article>
+            <article class="tarjeta-valor">
+              <h3>Clientes más seguros</h3>
+              <p>Quien sabe qué talla pedir compra con confianza y termina el pedido sin abandonar el carrito.</p>
+            </article>
+            <article class="tarjeta-valor">
+              <h3>Integración sencilla</h3>
+              <p>Una API REST que la tienda conecta a su ficha de producto, sin cambiar su catálogo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Perfil -->
+    <section class="pestana contenedor" data-pestana="perfil" id="perfil" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta">Paso 1</span>
+          <h2>Mi perfil de medidas</h2>
+          <p class="sub">Guarda tus medidas una vez y úsalas en cualquier tienda. El email identifica tu perfil en este navegador; no hay contraseña.</p>
+        </div>
+        <span class="estado-perfil off" id="estado-perfil">Sin perfil guardado</span>
+      </div>
+
+      <div class="perfil-grid">
+        <form id="form-perfil" class="tarjeta form">
+          <div class="rejilla-2">
+            <label for="nombre">Nombre
+              <input id="nombre" name="nombre" required minlength="2" maxlength="80" autocomplete="name" placeholder="Tu nombre">
+            </label>
+            <label for="email">Email
+              <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+            </label>
+          </div>
+
+          <fieldset class="grupo-medidas">
+            <legend>Medidas corporales (cm)</legend>
+            <div class="rejilla-medidas">
+              <label for="altura_cm">Altura
+                <input id="altura_cm" name="altura_cm" type="number" required min="140" max="220" step="0.1" placeholder="Ej. 170">
+              </label>
+              <label for="pecho_cm">Pecho
+                <input id="pecho_cm" name="pecho_cm" type="number" required min="50" max="200" step="0.1" placeholder="Ej. 96">
+              </label>
+              <label for="cintura_cm">Cintura
+                <input id="cintura_cm" name="cintura_cm" type="number" required min="40" max="200" step="0.1" placeholder="Ej. 80">
+              </label>
+              <label for="cadera_cm">Cadera
+                <input id="cadera_cm" name="cadera_cm" type="number" required min="50" max="200" step="0.1" placeholder="Ej. 102">
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="ajuste_preferido">Ajuste preferido
+            <select id="ajuste_preferido" name="ajuste_preferido">
+              <option value="ajustado">Ajustado</option>
+              <option value="regular" selected>Regular</option>
+              <option value="holgado">Holgado</option>
+            </select>
+          </label>
+
+          <p class="ayuda" id="ayuda-email">El email es tu identificador: no se pide contraseña.</p>
+          <p class="mensaje" id="mensaje-perfil" role="status" aria-live="polite"></p>
+          <button class="btn btn--primario" type="submit">Guardar perfil</button>
+        </form>
+
+        <aside class="tarjeta tarjeta--info">
+          <h3>¿Para qué sirven tus medidas?</h3>
+          <p>El recomendador compara cada medida con los rangos de la tabla de tallas de la marca. Cuanto más exactas sean, mejor será la recomendación.</p>
+          <ul>
+            <li><strong>Pecho:</strong> medida alrededor de la parte más ancha.</li>
+            <li><strong>Cintura:</strong> alrededor de la parte más estrecha del torso.</li>
+            <li><strong>Cadera:</strong> alrededor de la parte más ancha.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Recomendador -->
+    <section class="pestana contenedor" data-pestana="recomendador" id="recomendador" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta">Paso 2</span>
+          <h2>Recomendador de tallas</h2>
+          <p class="sub">Elige una tienda o consulta todas las tiendas activas. Guardaremos cada resultado en tu historial automáticamente.</p>
+        </div>
+      </div>
+
+      <div class="aviso-perfil" id="aviso-perfil" hidden>
+        Necesitas guardar tu perfil de medidas antes de recomendar una talla. <a href="#perfil" data-pestana="perfil">Ir a mi perfil</a>.
+      </div>
+
+      <form id="form-recomendador" class="tarjeta form-recomendador">
+        <label for="tienda-select">Tienda
+          <select id="tienda-select" name="tienda_id"></select>
+        </label>
+        <label for="ajuste-rec">Ajuste
+          <select id="ajuste-rec" name="ajuste">
+            <option value="ajustado">Ajustado</option>
+            <option value="regular" selected>Regular</option>
+            <option value="holgado">Holgado</option>
+          </select>
+        </label>
+        <div class="acciones">
+          <button class="btn btn--primario" type="submit" id="btn-recomendar">Recomendar mi talla</button>
+          <button class="btn btn--secundario" type="button" id="btn-todas">Recomendar en todas</button>
+        </div>
+      </form>
+
+      <p class="mensaje" id="mensaje-recomendador" role="status" aria-live="polite"></p>
+      <div id="resultados" class="resultados"></div>
+    </section>
+
+    <!-- Historial -->
+    <section class="pestana contenedor" data-pestana="historial" id="historial" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta">Seguimiento</span>
+          <h2>Historial de recomendaciones</h2>
+          <p class="sub">Cada recomendación guarda las medidas usadas, la tienda, la talla y la confianza del resultado.</p>
+        </div>
+        <button class="btn btn--secundario" type="button" id="btn-recargar-historial">Actualizar</button>
+      </div>
+
+      <p class="mensaje" id="mensaje-historial" role="status" aria-live="polite"></p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Tienda</th><th>Talla</th><th>Ajuste</th><th>Medidas</th><th>Confianza</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-historial"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tiendas -->
+    <section class="pestana contenedor" data-pestana="tiendas" id="tiendas" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta">Administración</span>
+          <h2>Tiendas cliente</h2>
+          <p class="sub">Gestiona las tiendas que integran FitMirror AI. Cada tienda activa aparece en el recomendador.</p>
+        </div>
+      </div>
+
+      <form id="form-tienda" class="tarjeta form-tienda">
+        <input type="hidden" name="id">
+        <label>Nombre<input name="nombre" required minlength="2" maxlength="100" placeholder="Nombre de la tienda"></label>
+        <label>Sitio web<input name="sitio_web" required minlength="3" maxlength="200" placeholder="https://"></label>
+        <label>Sector<input name="sector" required minlength="2" maxlength="60" placeholder="Moda urbana"></label>
+        <label>Plan
+          <select name="plan"><option value="basico">Básico</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select>
+        </label>
+        <label>Email de contacto<input name="contacto_email" type="email" required maxlength="120" placeholder="hola@tienda.com"></label>
+        <label class="check"><input type="checkbox" name="activa" checked> Integración activa</label>
+        <div class="acciones">
+          <button class="btn btn--primario" type="submit" id="guardar">Añadir tienda</button>
+          <button class="btn btn--secundario" type="button" id="cancelar" hidden>Cancelar edición</button>
+        </div>
+      </form>
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Tienda</th><th>Sector</th><th>Plan</th><th>Contacto</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="tabla-tiendas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <div>
+        <strong>FitMirror AI</strong>
+        <p>Tu talla, en tu mejor versión.</p>
+      </div>
+      <p>Proyecto de asignatura con cliente ficticio. <a href="/api/docs">Documentación de la API</a>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
